@@ -1,10 +1,10 @@
-from position import Position
-from velocity import Velocity
-from acceleration import Acceleration 
-from project.kinetics import Kinetics, Link, Wheel
+from kinematics import Position, Velocity, Acceleration
+from kinetics import Forces, Link, Wheel
 from math import pi 
 import numpy as np 
 import os 
+
+# ALL UNITS ARE STANDARD INTERNATIONAL UNITS (i.e., kg, N, m, s)
 
 def rad(x):
     return x * pi / 180 
@@ -23,13 +23,13 @@ for angle in angles:
     l6 = Link(6.035, 0.839, a.vecs["A_G6"], a.vecs["AL_6"])
     w = Wheel(12.5, a.vecs["A_F"])
 
-    f = Kinetics(p, [l4, l5, l6], w)
+    f = Forces(p, [l4, l5, l6], w)
     print(f.x)
 
-    if os.path.exists(f"{angle}.txt"):
-        os.remove(f"{angle}.txt")
+    if os.path.exists(f"output/{angle}.txt"):
+        os.remove(f"output/{angle}.txt")
 
-    p.save(f"{angle}.txt")
-    v.save(f"{angle}.txt")
-    a.save(f"{angle}.txt")
+    p.save(f"output/{angle}.txt")
+    v.save(f"output/{angle}.txt")
+    a.save(f"output/{angle}.txt")
     
