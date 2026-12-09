@@ -22,7 +22,7 @@ class Acceleration:
         w4 = self.vel.vecs["AV_4"]
         self.vecs["AN_A/D"] = np.cross(w4, np.cross(w4, r_AD))
 
-        magnitude_aa2, magnitude_aa4, _ = fsolve(self.loop1, [0, 0, 0])
+        magnitude_aa2, magnitude_aa4, _ = fsolve(self.loop2, [0, 0, 0])
         self.vecs["AL_2"] = np.array([0, 0, magnitude_aa2])
         self.vecs["AL_4"] = np.array([0, 0, magnitude_aa4])
         r_DB = self.pos.vecs["R_D/B"]
@@ -38,7 +38,7 @@ class Acceleration:
         w6 = self.vel.vecs["AV_6"]
         self.vecs["AN_D/E"] = np.cross(w6, np.cross(w6, r_DE))
 
-        magnitude_aa5, magnitude_aa6, _ = fsolve(self.loop2, [0, 0, 0])
+        magnitude_aa5, magnitude_aa6, _ = fsolve(self.loop1, [0, 0, 0])
         self.vecs["AL_5"] = np.array([0, 0, magnitude_aa5])
         self.vecs["AL_6"] = np.array([0, 0, magnitude_aa6])
         r_EC = self.pos.vecs["R_E/C"]
@@ -60,7 +60,7 @@ class Acceleration:
         self.vecs["A_G6"] = self.vecs["A_D"] + np.cross(w6, np.cross(w6, r_FD)) / 2 + np.cross(self.vecs["AL_6"], r_FD) / 2
 
 
-    def loop1(self, x): 
+    def loop2(self, x): 
         magnitude_aa2, magnitude_aa4, _ = x
         aa2 = np.array([0, 0, magnitude_aa2])
         aa4 = np.array([0, 0, magnitude_aa4])
@@ -70,7 +70,7 @@ class Acceleration:
         at_AD = np.cross(aa4, r_AD)
         return self.vecs["AN_D/B"] + at_DB + self.vecs["AC_D/B"] + self.vecs["AN_A/D"] + at_AD 
 
-    def loop2(self, x): 
+    def loop1(self, x): 
         magnitude_aa5, magnitude_aa6, _ = x
         aa5 = np.array([0, 0, magnitude_aa5])
         aa6 = np.array([0, 0, magnitude_aa6])

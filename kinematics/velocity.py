@@ -12,7 +12,7 @@ class Velocity:
         u_DB = r_DB / np.linalg.norm(r_DB)
         self.vecs["(V_D/B)rel"] = u_DB * vi 
 
-        magnitude_w2, magnitude_w4, _ = fsolve(self.loop1, [0, 0, 0])
+        magnitude_w2, magnitude_w4, _ = fsolve(self.loop2, [0, 0, 0])
         self.vecs["AV_2"] = np.array([0, 0, magnitude_w2])
         self.vecs["AV_4"] = np.array([0, 0, magnitude_w4])
         r_DB = self.pos.vecs["R_D/B"]
@@ -20,7 +20,7 @@ class Velocity:
         self.vecs["V_D/B"] = np.cross(self.vecs["AV_2"], r_DB) + self.vecs["(V_D/B)rel"] 
         self.vecs["V_A/D"] = np.cross(self.vecs["AV_4"], r_AD) 
 
-        magnitude_w5, magnitude_w6, _ = fsolve(self.loop2, [0, 0, 0]) 
+        magnitude_w5, magnitude_w6, _ = fsolve(self.loop1, [0, 0, 0]) 
         self.vecs["AV_5"] = np.array([0, 0, magnitude_w5])
         self.vecs["AV_6"] = np.array([0, 0, magnitude_w6])
         r_EC = self.pos.vecs["R_E/C"]
@@ -36,7 +36,7 @@ class Velocity:
         self.vecs["V_F"] = self.vecs["V_D"] + np.cross(self.vecs["AV_6"], self.pos.vecs["R_F/D"])
 
 
-    def loop1(self, x):
+    def loop2(self, x):
         magnitude_w2, magnitude_w4, _ = x 
         w2 = np.array([0, 0, magnitude_w2])
         w4 = np.array([0, 0, magnitude_w4])
@@ -46,7 +46,7 @@ class Velocity:
         v_AD = np.cross(w4, r_AD) 
         return v_DB + v_AD
 
-    def loop2(self, x): 
+    def loop1(self, x): 
         magnitude_w5, magnitude_w6, _ = x 
         w5 = np.array([0, 0, magnitude_w5])
         w6 = np.array([0, 0, magnitude_w6])
