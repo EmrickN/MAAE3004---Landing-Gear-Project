@@ -2,9 +2,14 @@ from math import sin, cos, pi
 import numpy as np
 from kinematics.position import Position
 
+
 class Link:
     def __init__(
-        self, m: float, j: float, a: np.ndarray, al: np.ndarray,
+        self,
+        m: float,
+        j: float,
+        a: np.ndarray,
+        al: np.ndarray,
     ):
         """
         Initialize a new link given the link mass (m), mass moment of inertia (J),

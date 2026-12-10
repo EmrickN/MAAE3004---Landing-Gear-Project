@@ -4,14 +4,21 @@ from .position import Position
 from .velocity import Velocity
 
 
-
 class Acceleration:
 
     def __init__(self, pos: Position, vel: Velocity):
+        """Initialize an acceleration solver to determine the accelerations of the
+        mechanism for a given position solution (p), velocity solution (v) and a pistion 
+        retraction speed (vi).
+        """
+
         self.pos = pos 
         self.vel = vel 
+
+        # Dictionnary storing all the acceleration vectors 
         self.vecs: dict[str, np.ndarray] = {}
 
+        # Solving for the fixed accelerations (normal and coriolis) of loop 2 
         r_DB = self.pos.vecs["R_D/B"]
         w2 = self.vel.vecs["AV_2"]
         v_DB_rel = self.vel.vecs["(V_D/B)rel"]
@@ -22,6 +29,7 @@ class Acceleration:
         w4 = self.vel.vecs["AV_4"]
         self.vecs["AN_A/D"] = np.cross(w4, np.cross(w4, r_AD))
 
+        # Solving loop 2
         magnitude_aa2, magnitude_aa4, _ = fsolve(self.loop2, [0, 0, 0])
         self.vecs["AL_2"] = np.array([0, 0, magnitude_aa2])
         self.vecs["AL_4"] = np.array([0, 0, magnitude_aa4])
@@ -30,6 +38,7 @@ class Acceleration:
         self.vecs["AT_D/B"] = np.cross(self.vecs["AL_2"], r_DB)
         self.vecs["AT_A/D"] = np.cross(self.vecs["AL_4"], r_AD)
 
+        # Solving for the fixed normal accelerations of loop 1 
         r_EC = self.pos.vecs["R_E/C"]
         w5 = self.vel.vecs["AV_5"]
         self.vecs["AN_E/C"] = np.cross(w5, np.cross(w5, r_EC))
@@ -38,6 +47,7 @@ class Acceleration:
         w6 = self.vel.vecs["AV_6"]
         self.vecs["AN_D/E"] = np.cross(w6, np.cross(w6, r_DE))
 
+        # Solving loop 1
         magnitude_aa5, magnitude_aa6, _ = fsolve(self.loop1, [0, 0, 0])
         self.vecs["AL_5"] = np.array([0, 0, magnitude_aa5])
         self.vecs["AL_6"] = np.array([0, 0, magnitude_aa6])
@@ -46,6 +56,7 @@ class Acceleration:
         self.vecs["AT_E/C"] = np.cross(self.vecs["AL_5"], r_EC)
         self.vecs["AT_D/E"] = np.cross(self.vecs["AL_6"], r_DE)
 
+        # Solving for the absolute accelerations 
         self.vecs["A_A"] = np.zeros(3)
         self.vecs["A_B"] = np.zeros(3)
         self.vecs["A_C"] = np.zeros(3)
