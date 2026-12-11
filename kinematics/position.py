@@ -1,5 +1,6 @@
 import numpy as np 
 from scipy.optimize import fsolve
+import pandas as pd 
 
 
 # DESIGN DIMENSIONS (ALL IN METERS) 
@@ -48,14 +49,13 @@ class Position:
         r_DB = np.array([np.cos(angle_DB), np.sin(angle_DB), 0]) * magnitude_DB
         return self.vecs["R_B/A"] + r_DB + self.vecs["R_A/D"]
 
-    def display(self): 
-        print("-"*40, "Positions", "-"*40)
-        for name, value in self.vecs.items(): 
-            print(f"{name}: {value} \t {np.linalg.norm(value)} at {np.degrees(np.arctan2(value[1], value[0]))}")
-
-    def save(self, filename):
-        with open(filename, "a") as f:
-            f.write("-"*40 + "Positions" + "-"*40 + "\n")
-            for name, value in self.vecs.items(): 
-                f.write(f"{name}: {value} \t {np.linalg.norm(value)} at {np.degrees(np.arctan2(value[1], value[0]))} \n")
+    def tabulate(self): 
+        
+        data = []
+        for k, v in self.vecs.items():
+            m = np.linalg.norm(v)
+            o = np.degrees(np.arctan2(v[1], v[0]))
+            data.append({"Name":k, "Magnitude":m, "Orientation":o, "X":v[0], "Y":v[1], "Z":v[2]})
+        
+        return pd.DataFrame(data)
 

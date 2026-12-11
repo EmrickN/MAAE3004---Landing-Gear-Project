@@ -2,7 +2,7 @@ import numpy as np
 from scipy.optimize import fsolve
 from .position import Position
 from .velocity import Velocity
-
+import pandas as pd 
 
 class Acceleration:
 
@@ -91,23 +91,12 @@ class Acceleration:
         at_DE = np.cross(aa6, r_DE)
         return self.vecs["AN_E/C"] + at_EC + self.vecs["AN_D/E"] + at_DE + self.vecs["AN_A/D"] + self.vecs["AT_A/D"] 
 
-    def display(self):
-        print("-"*40, "acceleration", "-"*40)
-        for name, value in self.vecs.items(): 
-            if name.startswith("AL"): 
-                print(f"{name}: {value}")
-            else: 
-                norm = np.linalg.norm(value)
-                ang = np.degrees(np.arctan2(value[1], value[0]))
-                print(f"{name}: {value} \t {norm} at {ang}")
-
-    def save(self, filename):
-        with open(filename, "a") as f:
-            f.write("-"*40 + "Accelerations" + "-"*40 + "\n")
-            for name, value in self.vecs.items(): 
-                if name.startswith("AL"): 
-                    f.write(f"{name}: {value} \n")
-                else: 
-                    norm = np.linalg.norm(value)
-                    ang = np.degrees(np.arctan2(value[1], value[0]))
-                    f.write(f"{name}: {value} \t {norm} at {ang} \n")
+    def tabulate(self): 
+        
+        data = []
+        for k, v in self.vecs.items():
+            m = np.linalg.norm(v)
+            o = np.degrees(np.arctan2(v[1], v[0]))
+            data.append({"Name":k, "Magnitude":m, "Orientation":o, "X":v[0], "Y":v[1], "Z":v[2]})
+        
+        return pd.DataFrame(data)

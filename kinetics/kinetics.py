@@ -1,6 +1,7 @@
 from math import sin, cos, pi
 import numpy as np
 from kinematics.position import Position
+import pandas as pd 
 
 
 class Link:
@@ -106,3 +107,9 @@ class Forces:
 
         # Solve Matrix
         self.x = np.linalg.solve(a, b)
+
+    def tabulate(self): 
+
+        labels = ["F", "Ax", "Ay", "Cx", "Cy", "Dx", "Dy", "Ex", "Ey"]
+        data = [{label:x for x, label in zip(self.x, labels)}]   
+        return pd.DataFrame(data)

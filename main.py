@@ -1,8 +1,7 @@
 from kinematics import Position, Velocity, Acceleration
 from kinetics import Forces, Link, Wheel
 from math import pi, radians 
-import os 
-
+from pathlib import Path
 
 # Selected Position 
 angles = [0, 30, 60, 90]
@@ -21,11 +20,19 @@ for angle in angles:
     w = Wheel(21.54, a.vecs["A_F"])
 
     f = Forces(p, [l4, l5, l6], w)
-    print(f.x)
 
-    if os.path.exists(f"output/{angle}.txt"):
-        os.remove(f"output/{angle}.txt")
-    p.save(f"output/{angle}.txt")
-    v.save(f"output/{angle}.txt")
-    a.save(f"output/{angle}.txt")
+    print(p.tabulate().head())
+    print(v.tabulate().head())
+    print(a.tabulate().head())
+    print(f.tabulate().head())
+
+    folder = Path(f"output/{angle + 180}")
+    folder.mkdir(exist_ok=True)
+
+    p.tabulate().to_csv(f"output/{angle + 180}/position.csv")
+    v.tabulate().to_csv(f"output/{angle + 180}/velocity.csv")
+    a.tabulate().to_csv(f"output/{angle + 180}/acceleration.csv")
+    f.tabulate().to_csv(f"output/{angle + 180}/force.csv")
+        
+
     

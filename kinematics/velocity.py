@@ -1,6 +1,7 @@
 import numpy as np 
 from scipy.optimize import fsolve
 from .position import Position
+import pandas as pd 
 
 
 class Velocity: 
@@ -67,25 +68,13 @@ class Velocity:
         v_DE = np.cross(w6, r_DE) 
         return v_EC + v_DE + self.vecs["V_A/D"]
 
-    def display(self): 
-        print("-"*40, "Velocities", "-"*40)
-        for name, value in self.vecs.items(): 
-            if name.startswith("AV"): 
-                print(f"{name}: {value}")
-            else: 
-                norm = np.linalg.norm(value)
-                ang = np.degrees(np.arctan2(value[1], value[0]))
-                print(f"{name}: {value} \t {norm} at {ang}")
-
-    def save(self, filename):
-        with open(filename, "a") as f:
-            f.write("-"*40 + "Velocities" + "-"*40 + "\n")
-            for name, value in self.vecs.items(): 
-                if name.startswith("AV"): 
-                    f.write(f"{name}: {value} \n")
-                else: 
-                    norm = np.linalg.norm(value)
-                    ang = np.degrees(np.arctan2(value[1], value[0]))
-                    f.write(f"{name}: {value} \t {norm} at {ang} \n")
-            
+    def tabulate(self): 
+        
+        data = []
+        for k, v in self.vecs.items():
+            m = np.linalg.norm(v)
+            o = np.degrees(np.arctan2(v[1], v[0]))
+            data.append({"Name":k, "Magnitude":m, "Orientation":o, "X":v[0], "Y":v[1], "Z":v[2]})
+        
+        return pd.DataFrame(data)
 
